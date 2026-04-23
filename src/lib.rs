@@ -1,6 +1,7 @@
 //! tonic-iroh: gRPC over HTTP/3 for tonic using iroh QUIC transport.
 
 pub mod client;
+pub mod endpoint;
 mod acceptor;
 mod server;
 

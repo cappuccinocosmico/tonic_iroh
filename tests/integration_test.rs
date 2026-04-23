@@ -27,9 +27,8 @@ impl echo::echo_server::Echo for EchoService {
 /// and connects directly without needing any address discovery.
 #[tokio::test]
 async fn test_echo_direct() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    // 1. Create server endpoint with ALPN b"h3"
-    let server_ep = iroh::Endpoint::builder(iroh::endpoint::presets::N0)
-        .alpns(vec![b"h3".to_vec()])
+    // 1. Create server endpoint with H3 ALPN pre-configured
+    let server_ep = tonic_iroh::endpoint::builder(tonic_iroh::endpoint::presets::N0)
         .bind()
         .await?;
 
@@ -50,7 +49,7 @@ async fn test_echo_direct() -> Result<(), Box<dyn std::error::Error + Send + Syn
     tokio::time::sleep(Duration::from_millis(500)).await;
 
     // 3. Create client endpoint
-    let client_ep = iroh::Endpoint::builder(iroh::endpoint::presets::N0)
+    let client_ep = tonic_iroh::endpoint::builder(tonic_iroh::endpoint::presets::N0)
         .bind()
         .await?;
 
@@ -96,10 +95,9 @@ async fn test_echo_direct() -> Result<(), Box<dyn std::error::Error + Send + Syn
 #[tokio::test]
 #[ignore = "Requires internet access and DHT propagation; run manually with `cargo test --test integration_test -- --ignored`"]
 async fn test_echo_dht_discovery() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    // 1. Create server endpoint with ALPN b"h3"
+    // 1. Create server endpoint with H3 ALPN pre-configured.
     //    The N0 preset automatically publishes addressing info to the n0 DNS/pkarr relay.
-    let server_ep = iroh::Endpoint::builder(iroh::endpoint::presets::N0)
-        .alpns(vec![b"h3".to_vec()])
+    let server_ep = tonic_iroh::endpoint::builder(tonic_iroh::endpoint::presets::N0)
         .bind()
         .await?;
 
@@ -122,7 +120,7 @@ async fn test_echo_dht_discovery() -> Result<(), Box<dyn std::error::Error + Sen
     tokio::time::sleep(Duration::from_secs(10)).await;
 
     // 3. Create client endpoint (also with N0 preset so it can resolve via DNS)
-    let client_ep = iroh::Endpoint::builder(iroh::endpoint::presets::N0)
+    let client_ep = tonic_iroh::endpoint::builder(tonic_iroh::endpoint::presets::N0)
         .bind()
         .await?;
 

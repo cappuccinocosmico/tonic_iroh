@@ -15,6 +15,10 @@
 8. **Created `tests/integration_test.rs`** with two tests:
    - `test_echo_direct` — client receives the server's full `EndpointAddr` and connects directly.
    - `test_echo_dht_discovery` — client is given **only** the server's `EndpointId` and must discover addresses via the DHT/DNS relay. Marked with `#[ignore]` because it requires internet access.
+9. **Created `src/endpoint.rs`** — convenience module with:
+   - `builder(preset)` that returns an `iroh::Endpoint::Builder` with the HTTP/3 ALPN (`b"h3"`) pre-configured.
+   - Re-exports of `iroh::{Endpoint, EndpointAddr, EndpointId}` and `iroh::endpoint::presets`.
+10. **Refactored `tests/integration_test.rs`** — both tests now use `tonic_iroh::endpoint::builder(presets::N0)` instead of manually calling `iroh::Endpoint::builder(...).alpns(...)`.
 
 ## Current Status
 
