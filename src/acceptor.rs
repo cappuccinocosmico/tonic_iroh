@@ -4,6 +4,7 @@ use std::future::Future;
 use std::pin::Pin;
 use std::task::Poll;
 
+use bytes::Bytes;
 use iroh_h3::Connection as IrohH3Connection;
 use tokio::sync::mpsc;
 
@@ -45,6 +46,18 @@ impl H3IrohAcceptor {
 impl Default for H3IrohAcceptor {
     fn default() -> Self {
         panic!("H3IrohAcceptor must be created with new() to get the sender")
+    }
+}
+
+impl h3_util::server::H3Acceptor for H3IrohAcceptor {
+    type CONN = iroh_h3::Connection;
+    type OS = iroh_h3::OpenStreams;
+    type SS = iroh_h3::SendStream<Bytes>;
+    type RS = iroh_h3::RecvStream;
+    type BS = iroh_h3::BidiStream<Bytes>;
+
+    async fn accept(&mut self) -> Result<Option<Self::CONN>, h3_util::Error> {
+        std::pin::Pin::new(self).await
     }
 }
 
